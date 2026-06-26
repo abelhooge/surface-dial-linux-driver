@@ -1,0 +1,15 @@
+[Unit]
+Description=Surface Dial Renewed Driver
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.cargo/bin/surface-dial-renewed --mode multitouch
+Restart=on-failure
+RestartSec=2
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

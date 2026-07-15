@@ -24,6 +24,12 @@ Regular wheel mode:
 cargo run --manifest-path renewed_driver/Cargo.toml -- --mode wheel
 ```
 
+Multitouch timing can be tuned without recompiling:
+
+```bash
+cargo run --manifest-path renewed_driver/Cargo.toml -- --mode multitouch --mt-idle-ms 100 --mt-idle-max-ms 1500 --mt-settle-ms 80
+```
+
 The process still needs access to the Surface Dial event device and
 `/dev/uinput`, just like the original daemon.
 
